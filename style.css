@@ -5,21 +5,13 @@
 }
 
 html {
-  background-color: #a8d8ea;
+  background-color: #000;
 }
 
 body {
   font-family: sans-serif;
   min-height: 100vh;
-  background: linear-gradient(180deg,
-    #a8d8ea 0%,
-    #b8c9e8 20%,
-    #c4b8e8 40%,
-    #d4b0e0 55%,
-    #e0aad8 70%,
-    #e8a8d0 85%,
-    #f0b0d0 100%
-  );
+  background: transparent;
   overflow: hidden;
   position: relative;
   --brown: #2A3F5A;
@@ -28,6 +20,15 @@ body {
   --machine-color: #A8C8E4;
   --machine-width: 160px;
   --m: 2;
+}
+
+#bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* wrapper now defined in SITE HEADER section below */
