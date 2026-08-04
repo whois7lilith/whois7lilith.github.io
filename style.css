@@ -31,6 +31,49 @@ body {
   pointer-events: none;
 }
 
+/* Frosted overlay — masks itself to reveal video at cursor */
+#frost-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  backdrop-filter: blur(14px) brightness(0.72) saturate(0.9);
+  -webkit-backdrop-filter: blur(14px) brightness(0.72) saturate(0.9);
+  --cx: -999px;
+  --cy: -999px;
+  --r: 90px;
+  mask-image: radial-gradient(
+    circle var(--r) at var(--cx) var(--cy),
+    transparent 0%,
+    transparent 55%,
+    rgba(0,0,0,0.5) 78%,
+    black 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--cx) var(--cy),
+    transparent 0%,
+    transparent 55%,
+    rgba(0,0,0,0.5) 78%,
+    black 100%
+  );
+}
+
+/* Cursor spotlight ring */
+#cursor-ring {
+  position: fixed;
+  width: calc(var(--r, 90px) * 2);
+  height: calc(var(--r, 90px) * 2);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  pointer-events: none;
+  z-index: 9990;
+  left: var(--cx, -999px);
+  top: var(--cy, -999px);
+  transform: translate(-50%, -50%);
+  transition: left 0.04s linear, top 0.04s linear;
+  display: none;
+}
+
 /* wrapper now defined in SITE HEADER section below */
 
 .pix, .pix::before, .pix::after {
