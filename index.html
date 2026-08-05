@@ -10,13 +10,7 @@
   <title>lilith.work</title>
 </head>
 <body>
-  <video id="bg-video" autoplay loop muted playsinline>
-    <source src="video.mp4" type="video/mp4">
-  </video>
 
-  <!-- Frosted overlay with cursor spotlight -->
-  <div id="frost-overlay"></div>
-  <div id="cursor-ring"></div>
   <div class="wrapper">
     <div class="collection-box pix"></div>
     <div class="claw-machine">
@@ -317,31 +311,6 @@
 
   const vertBtn = new Button({ className: 'vert-btn', isLocked: true, pressAction: () => { if (vertBtn.isLocked) return; armJoint.move({ moveKey: 'y', target: machineBuffer.y }) }, releaseAction: () => { clearInterval(armJoint.interval); vertBtn.deactivate(); getClosestToy(); setTimeout(() => { arm.el.classList.add('open'); arm.move({ moveKey: 'h', target: maxArmLength, next: () => setTimeout(() => { arm.el.classList.remove('open'); grabToy(); arm.resumeMove({ moveKey: 'h', next: () => { vertRail.resumeMove({ moveKey: 'x', next: () => { armJoint.resumeMove({ moveKey: 'y', next: dropToy }) } }) } }) }, 500) }) }, 500) } })
   </script>
-  <!-- SPOTLIGHT EFFECT -->
-  <script>
-  (function() {
-    const frost = document.getElementById('frost-overlay');
-    const ring  = document.getElementById('cursor-ring');
-    let moved = false;
-
-    document.addEventListener('mousemove', e => {
-      const x = e.clientX + 'px';
-      const y = e.clientY + 'px';
-      frost.style.setProperty('--cx', x);
-      frost.style.setProperty('--cy', y);
-      ring.style.setProperty('--cx', x);
-      ring.style.setProperty('--cy', y);
-      if (!moved) { ring.style.display = 'block'; moved = true; }
-    });
-
-    document.addEventListener('mouseleave', () => {
-      frost.style.setProperty('--cx', '-999px');
-      frost.style.setProperty('--cy', '-999px');
-      ring.style.display = 'none';
-    });
-  })();
-  </script>
-
   <!-- INTERACTIONS -->
   <script>
     // ── Header icon hover labels ──
